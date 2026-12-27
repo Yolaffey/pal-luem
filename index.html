@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05100d">
+<title>ป่าลืม — ขุมทรัพย์ของมหาราชาพิริยะ</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{background:#05100d;color:#e8f3ec;font-family:'Noto Sans Thai','Leelawadee UI','Sarabun','Segoe UI',system-ui,sans-serif;
+       line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  #fog{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60% 40% at 20% 8%, #12463a55, transparent 70%),
+      radial-gradient(55% 45% at 85% 30%, #1b4a5a44, transparent 70%),
+      radial-gradient(75% 60% at 50% 100%, #0d2b22aa, transparent 72%),
+      linear-gradient(180deg,#06130f,#081a15 42%,#05100d);
+  }
+  #app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:14px 16px 46px;min-height:100vh;display:flex;flex-direction:column}
+  #hud{padding:8px 2px 8px;border-bottom:1px solid #1f4a3d;margin-bottom:14px}
+  .hd{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#9fc3b4;gap:8px}
+  .brand{letter-spacing:.18em;font-weight:700;color:#e8c871;white-space:nowrap}
+  .who{color:#cfe8dd;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid #2a5a4a;background:#0e2a22;color:#cfe8dd;white-space:nowrap}
+  .c-hand{border-color:#8a6d2a;background:#2a230d;color:#f3d993}
+  .c-out{border-color:#24443a;background:#0d1f1a;color:#6f8f83}
+  #scene{flex:1}
+  .act{font-size:13px;letter-spacing:.12em;color:#79b39c;margin:6px 0 14px}
+  p{margin:0 0 14px}
+  em{color:#ffe1a3;font-style:normal}
+  b{color:#ffe7a8;font-weight:700}
+  blockquote{margin:0 0 16px;padding:12px 16px;border-left:3px solid #8a6d2a;background:#12241e;color:#f6e6c0;font-size:19px;border-radius:0 10px 10px 0}
+  .gp{display:flex;align-items:center;gap:10px;font-weight:700;color:#ffe0a0;margin:4px 0 14px;font-size:16px;flex-wrap:wrap}
+  .gp span{font-size:11px;letter-spacing:.06em;background:#3a2c0c;border:1px solid #8a6d2a;padding:2px 9px;border-radius:999px;color:#f5d68a;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid #2b5a4b;background:#0f2a23;color:#e6f4ee;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:#6fbf9e;background:#123328}
+  .opt:disabled{opacity:.45;cursor:not-allowed}
+  .opt .sub{display:block;font-size:13px;color:#8fb3a4;line-height:1.6}
+  .opt.marked{border-color:#c9a24a;box-shadow:0 0 0 1px #c9a24a55 inset}
+  .btn{font:inherit;padding:10px 16px;border-radius:999px;border:1px solid #2b5a4b;background:#0e2a22;color:#e6f4ee;cursor:pointer}
+  .btn.primary{background:#1e5a45;border-color:#4fa283;color:#f2fff9;font-weight:600}
+  .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+  .hint{font-size:13px;color:#82a99a;line-height:1.7}
+  .lost{display:inline-block;margin-top:8px;color:#ffb3ad;font-size:14px}
+  .err{color:#ffb3ad;font-size:14px;min-height:1.2em;margin-bottom:6px}
+  .nf{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .nf input{flex:1 1 200px;font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #2b5a4b;background:#0b1f1a;color:#eaf6ef}
+  .nf input:focus{outline:2px solid #4fa283;outline-offset:1px}
+  .title{text-align:center;padding:38px 0 10px}
+  .title h1{font-size:40px;letter-spacing:.1em;margin:0 0 6px;color:#f3d993;font-weight:800}
+  .title .sub{color:#bfe0d2;font-size:16px}
+  .title .tag{color:#6f9488;font-size:13px;margin-top:6px}
+  .big{display:flex;flex-direction:column;gap:10px;margin-top:26px;align-items:center}
+  .big .btn{min-width:230px}
+  .end h2{color:#f3d993;margin:8px 0 12px;font-size:23px;line-height:1.5}
+  #foot{color:#4b6b60;font-size:12px;text-align:center;padding-top:22px}
+  pre#rep{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;background:#0b1f1a;padding:14px;border-radius:12px;color:#cfe8dd}
+</style>
+</head>
+<body>
+<div id="fog"></div>
+<div id="app">
+  <header id="hud"></header>
+  <main id="scene"></main>
+  <footer id="foot">ป่าลืม · เกมเลเวล 4 — Adventure · เล่นได้แบบออฟไลน์</footer>
+</div>
+<script>
+(function(){
+'use strict';
+
+/* ================= data ================= */
+var KEY='pal-luem-save-v1';
+
+var CARDS={
+  reason:{ic:'🔥',nm:'เหตุผลที่มา',ds:'สัญญาว่าจะเอาเงินไปไถ่บ้านคืนให้คนที่รัก'},
+  wayhome:{ic:'🧭',nm:'ทางกลับบ้าน',ds:'ถนนสายเดิมที่เดินเข้ามา — รอยเท้าของเจ้าเอง'},
+  fear:{ic:'💧',nm:'ความกลัวตาย',ds:'เสียงเตือนในอกเวลาอันตรายใกล้เข้ามา'},
+  face:{ic:'🫶',nm:'หน้าตาคนที่รัก',ds:'ใบหน้าที่เจ้ารู้จักดีที่สุดในโลก'},
+  lullaby:{ic:'🎵',nm:'เพลงของแม่',ds:'เสียงเพลงที่แม่เคยร้องก่อนเจ้านอน'}
+};
+var CARD_IDS=Object.keys(CARDS);
+var HOLDERS=['kiri','net','chan'];
+var HNAME={kiri:'คีรี',net:'เนตร',chan:'จันทรา'};
+var ACT={1:'บทที่ 1 · ประตูป่า',2:'บทที่ 2 · หนองน้ำกระซิบ',3:'บทที่ 3 · วิหารร้าง',4:'บทที่ 4 · ป่าดำ',5:'บทที่ 5 · ห้องมหาราชา'};
+var SAC_NO={1:2,2:6,3:8,4:11};
+
+/* ================= state ================= */
+function newState(){
+  return {v:1,name:'',step:'title',
+    cards:{reason:'hand',wayhome:'hand',fear:'hand',face:'hand',lullaby:'hand'},
+    forgot:{kiri:false,net:false,chan:false}, flags:{},
+    tries:{q1:0,q2:0,q3:0}, tmp:{}};
+}
+var S=newState();
+
+var NO_SAVE=false;
+function save(){ if(NO_SAVE) return; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function load(){ try{ var r=localStorage.getItem(KEY); if(!r) return null; var o=JSON.parse(r); if(o&&o.v===1&&o.cards&&o.step) return o; }catch(e){} return null; }
+function hasSave(){ try{ return !!localStorage.getItem(KEY); }catch(e){ return false; } }
+
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function fmt(s){ return String(s).replace(/\{name\}/g, S.name?esc(S.name):'เจ้า'); }
+
+function handCards(){ return CARD_IDS.filter(function(id){return S.cards[id]==='hand';}); }
+function heldBy(h){ return CARD_IDS.filter(function(id){return S.cards[id]===h;}); }
+function anyForgot(){ return HOLDERS.some(function(h){return !!S.forgot[h];}); }
+function locKey(id){ var st=S.cards[id]; return st==='hand'?'hand': st==='gone'?'gone': st; }
+function bestOK(){ return !S.flags.grabbedLamp && !anyForgot(); }
+
+function penalty(){
+  var pool=handCards();
+  if(!pool.length) pool=CARD_IDS.filter(function(id){return HOLDERS.indexOf(S.cards[id])>=0;});
+  if(!pool.length) return null;
+  var id=pool[Math.floor(Math.random()*pool.length)];
+  S.cards[id]='gone';
+  return id;
+}
+
+/* ================= text steps ================= */
+var TXT={
+ a1:{act:1,next:'a1b',p:[
+   'หมู่บ้านทุ่งคำรณตื่นก่อนฟ้าครึ่งชั่วยาม หมอกลอยต่ำเฉียดคันนา',
+   'ท้ายหมู่บ้านมีเสาหินหักต้นหนึ่ง — ไม่มีใครรู้ว่าตั้งแต่เมื่อไร มีแต่รอยมีดสลักชื่อไว้จาง ๆ เต็มทั้งเสา เด็ก ๆ ถูกสอนมาทุกชั่วอายุคนว่า <em>อย่าอ่านชื่อบนนั้น</em>',
+   'คณะสามคนยืนอยู่หน้าเสา คีรีสะพายดาบเล่มโตกับถุงข้าวสารคนละไหล่ เนตรกางสมุดถ่านจดรูปเสาลงหน้าใหม่',
+   'ทั้งสามเงียบกันอยู่ครู่หนึ่ง — แล้วเสียงหนึ่งก็ดังจากหลังเสา',
+   '“เข้าไปข้างในกันเถอะ”'
+ ]},
+ a1b:{act:1,next:'a1c',p:[
+   'หญิงคนหนึ่งในเสื้อคลุมสีเทาเข้มนั่งอยู่บนก้อนหินหลังเสา ราวกับรอมาตั้งแต่ก่อนฟ้าสว่าง — ข้างตัวเธอมีโคมกลมใบหนึ่ง แสงในโคมเป็นสีฟ้าอ่อน พอให้เห็น แต่ไม่พอให้อุ่นใจ',
+   '“ข้าชื่อจันทรา ข้าเป็นคนเฝ้าประตู” เธอพูด “เจ้ามาช้าไปสามร้อยปีนะ — แต่ไม่เป็นไร ของมันยังอยู่ในนั้น”',
+   '“เจ้ารู้ได้ยังไงว่าเราจะมา” คีรีขมวดคิ้ว',
+   '“คนจะเข้าป่าลืม ปีละสองสามคน ทุกปี. ข้ารู้ว่าเจ้ามาหาอะไร — ขุมทรัพย์ของมหาราชาพิริยะใช่ไหมล่ะ”'
+ ]},
+ a1c:{act:1,next:'name',p:[
+   '“ข้าช่วยเจ้าได้ แต่เจ้าต้องรู้ธรรมเนียมของป่าก่อน” จันทราเป่าโคมเบา ๆ แสงในนั้นสั่นไหว',
+   '“<b>หนึ่ง</b> — ทุกขอบหมอก ป่าจะทวงความจำหนึ่งอย่างจากเจ้า เจ้าเลือกเองได้ว่าจะสละอะไร”',
+   '“<b>สอง</b> — ถ้ายกความจำนั้นให้คนที่ยังหายใจอยู่ถือไว้ ป่าจะแตะไม่ได้ … แต่คนนั้นจะจำเรื่องของตัวเองไม่ได้ชั่วคราว ถือได้ไม่เกินสองใบ ใบที่สามเมื่อไหร่ ลืมชื่อตัวเองเมื่อนั้น”',
+   '“<b>สาม</b> — ป่าถามเสมอ และคำถามของป่า ตอบได้จากปากของคนที่ถือความจำนั้นเท่านั้น”',
+   '“ถ้าตอบไม่ได้ล่ะ” เนตรถาม',
+   '“ป่าก็เอาเพิ่มหนึ่งอย่าง แล้วก็ไม่จบ” จันทรายิ้มบาง ๆ',
+   '“จำไว้สองข้อ — <b>ทางสามแพร่ง ทางที่ถูกคือทางที่ไม่มีรอยเท้า</b> · และ <b>โคมข้าเป็นสีฟ้าเวลาปลอดภัย เป็นสีแดงเวลาที่ป่าหิว — เจอสีแดงเมื่อไหร่ อย่าขยับแม้แต่ปลายนิ้ว</b>”'
+ ]},
+ a1d:{act:1,next:'sac1',p:[
+   'ทั้งสี่คนก้าวพ้นเสาหิน หมอกขาวขุ่นยกตัวขึ้นสูงถึงเอว ป่าเงียบจนได้ยินเสียงหัวใจตัวเอง',
+   'และในหัวก็มีเสียงหนึ่งดังขึ้น เหมือนใครกระซิบข้างหู: <b>“ฝาก”</b>'
+ ]},
+ a1e:{act:1,next:'quiz1',p:[
+   'พ้นขอบหมอกมาได้สิบก้าว หมอกก็กระซิบอีกครั้ง — คราวนี้เป็นคำถาม'
+ ]},
+ a2:{act:2,next:'fork',p:[
+   'บ่ายวันนั้นป่าเปลี่ยนหน้าเป็นหนองน้ำสีดำ น้ำนิ่งเหมือนกระจก — แต่มีเสียงกระซิบอยู่ใต้ผิว บางทีก็เรียกชื่อคีรี บางทีก็เรียกชื่อเนตร และบางทีก็เรียกชื่อ {name} ด้วยเสียงของคนที่เจ้ารู้จัก',
+   '“หัวหน้า…” เนตรกางแผนที่ขึ้นมา มือสั่นเล็ก ๆ “ตรงนี้มันว่างเปล่า ข้าไม่เคยจดว่ามีหนองน้ำตรงนี้”',
+   'ข้างหน้าคือทางสามแพร่ง — ทางดินมีรอยเท้าเก่าเต็มไปหมด ทางน้ำไหลเอื่อย ส่วนทางที่สามเป็นแนวหญ้าที่ไม่มีรอยเท้าแม้แต่รอยเดียว'
+ ]},
+ a2b:{act:2,next:'contra',p:[
+   'พ้นหนองน้ำมาได้ เนตรก็ชี้ขึ้นฟ้า: แสงในโคมของจันทราเปลี่ยนจากฟ้าเป็น <b>แดง</b> วูบหนึ่ง แล้วสองวูบ',
+   '“แม่มดบอกว่าโคมแดงให้ <b>ยืนนิ่ง</b>!” คีรีตะโกน “อย่าขยับ!”',
+   '“ไม่ใช่! แม่มดบอกว่าให้ <b>รีบหนี</b> —” เนตรเถียงกลับ พลางเงยหน้าขึ้น “ข้าจำได้!”'
+ ]},
+ a2c:{act:2,next:'sac2',p:[
+   'ค่ำนั้นทั้งคณะพักที่แคมป์ร้างของคณะนักสำรวจเก่า กองฟืนยังใหม่ แต่ในแคมป์ไม่มีใคร',
+   'กลับมีหินสลักแผ่นหนึ่งเขียนว่า <b>“ฝากไว้ครบทั้งสี่ใบแล้ว ทำไมยังกลับไม่ได้”</b> — และโคมหินใบหนึ่งที่ไฟดับสนิท'
+ ]},
+ a3:{act:3,next:'riddle',p:[
+   'เช้าวันรุ่งขึ้น ป่าเปิดออกเป็นเรือนวิหารหินของอาณาจักรสุทัศน์ หลังคาพังไปครึ่งหนึ่ง แต่จารึกหน้าประตูยังอ่านได้',
+   '«ข้าคือท้าวพิริยะ มหาราชาแห่งสุทัศน์ ผู้ฝังสมบัติของแผ่นดินไว้ในที่ที่คนลืม. ประตูจะเปิดแก่ผู้ที่ตอบคำสามข้อ — เจ้าชื่ออะไร · เจ้ามาที่นี่เพื่อสิ่งใด · และข้าคือใคร.»'
+ ]},
+ a3b:{act:3,next:'sac3',p:[
+   'ก่อนเข้าห้องโถง หมอกอีกชั้นหนึ่งก็ทวงอีกครั้ง'
+ ]},
+ a3c:{act:3,next:'quizHold',p:[
+   'ตอนที่จันทราแยกไปดูทางข้างวิหาร มีสมุดเล่มหนึ่งหล่นอยู่ตรงเสา — ในนั้นเป็นรายชื่อคนเต็มไปทุกหน้า ชื่อแล้วชื่อเล่า ไม่มีนามสกุล',
+   'หน้า <b>สุดท้าย</b> เขียนไว้สองคำว่า <em>“จันทรา”</em> — ว่างเปล่า'
+ ]},
+ a4:{act:4,next:'decide',p:[
+   'คืนนั้นเป็นคืนแรกที่หมอกกลายเป็น <b>สีดำ</b> แสงโคมของจันทราไม่ส่องอะไรนอกจากตัวโคมเอง',
+   'เสียงในป่าเงียบ — จนมีเสียงผู้หญิงคนหนึ่งร้องเพลง เป็นเพลงเดียวกับที่แม่ของ {name} เคยร้อง',
+   'จันทราเหม่อไปทางเสียงนั้นนานผิดปกติ คีรีกระซิบ: “หัวหน้า… ข้าว่าแม่มดคนนี้ไม่น่าไว้ใจ”'
+ ]},
+ a4b:{act:4,next:'sac4',p:function(){
+   var a=['จันทรากล่าวช้า ๆ เหมือนอ่านจากความจำที่ยังเหลืออยู่:',
+     '“ข้าคือหัวหน้าคณะแรกที่เข้ามาเมื่อสามร้อยปีก่อน. ข้าฝากความจำของตัวเองให้ป่าทีละใบ จนไม่เหลือสักใบ — เพื่อแลกชีวิตเพื่อนอีกสามคนของข้าให้ออกไปได้”',
+     '“ตั้งแต่นั้นป่าก็เก็บข้าไว้. ข้ารอคนที่ ‘ยังจำได้’ มาถึงประตู ข้าถึงจะไปจากที่นี่ได้”'];
+   if(S.flags.grabbedLamp) a.push('โคมอยู่ในมือเจ้า จันทรามองมันแล้วไม่พูดอะไรอีก');
+   return a;
+ }},
+ a5:{act:5,next:'door1',p:[
+   'ประตูห้องมหาราชาไม่มีลูกบิด — มีแต่ร่องสามร่องบนหิน และเสียงหนึ่งที่ดังขึ้นจากในห้อง:',
+   '“เจ้าชื่ออะไร”'
+ ]}
+};
+
+/* ================= flow helpers ================= */
+function enterStep(step){
+  S.step=step;
+  if(step==='quizHold' && !S.tmp.holdCard){ S.tmp.holdCard=CARD_IDS[Math.floor(Math.random()*CARD_IDS.length)]; }
+}
+function go(step){ enterStep(step); save(); render(); try{ window.scrollTo(0,0); }catch(e){} }
+function setRes(paras,next,ok,act){
+  S.step='res'; S.tmp.res={paras:paras||[],next:next,ok:ok!==false,act:act||null};
+  save();
+}
+function autoAdvance(){
+  var i=0;
+  while(i++<80){
+    if(S.step==='res'){ var nx=S.tmp.res&&S.tmp.res.next; if(!nx) break; enterStep(nx); continue; }
+    if(TXT[S.step]){ enterStep(TXT[S.step].next); continue; }
+    break;
+  }
+}
+
+/* ================= actions (logic) ================= */
+function startNew(){ S=newState(); S.step='a1'; save(); render(); }
+
+function doName(v){
+  var n=String(v||'').trim().slice(0,16);
+  if(!n) return false;
+  S.name=n;
+  setRes(['“'+esc(n)+'” — จันทราย้ำชื่อซ้ำ واحدة “ดี … ป่ามักลืมชื่อคนเร็ว เจ้าอย่าลืมของเจ้าเป็นพอ”',
+    '<span class="hint">ชื่อไม่นับเป็นบัตรความจำ — แต่ประตูสุดท้ายจะถาม</span>'],'a1d',true,1);
+  return true;
+}
+
+function doSacTo(n,to,next){
+  var id=S.tmp.sacPick;
+  if(!id) return false;
+  var nm=CARDS[id].nm, paras=[], act=(n===4?4:n);
+  if(to==='gone'){
+    S.cards[id]='gone';
+    paras.push('เจ้ามองดูบัตร <b>'+nm+'</b> ถูกหมอกกลืนไป — เสียงกระซิบในหูเบาลงกว่าที่เคย');
+  } else {
+    S.cards[id]=to;
+    paras.push('เจ้ายื่นบัตร <b>'+nm+'</b> ให้'+HNAME[to]+' — '+HNAME[to]+' รับไว้ แล้วจ้องหน้าเจ้าเหมือนลืมอะไรไปนิดหนึ่ง');
+    var c=heldBy(to).length;
+    if(c>=3 && !S.forgot[to]){ S.forgot[to]=true; paras.push('<span class="lost">⚠ '+HNAME[to]+' ถือครบ '+c+' ใบ — ลืมชื่อตัวเอง</span>'); }
+  }
+  delete S.tmp.sacPick; delete S.tmp.sacFor;
+  setRes(paras,next,to!=='gone',act);
+  return true;
+}
+
+/* --- quiz configs (functions so they read flags) --- */
+function cfgQuiz1(){
+  return {act:1,no:3,title:'ป่าถาม (ข้อแรก)',
+    q:'“ทางสามแพร่ง ทางที่ถูกคือทางไหน?”',
+    opts:[{k:'a',t:'ทางที่มีรอยเท้า'},{k:'b',t:'ทางที่ไม่มีรอยเท้า'},{k:'c',t:'ทางที่น้ำไหลแรงที่สุด'}],
+    correct:'b',next:'a2',
+    ok:['เสียงกระซิบหายไป และคำตอบก็ติดอยู่ในหัวเจ้า — เจ้าจะจำมันได้ที่ทางแยก'],
+    bad:['หมอกนิ่งไปครู่หนึ่ง … แล้วก็มีอะไรบางอย่างหลุดออกจากอกเจ้าไป'],
+    onOk:function(){ S.flags.hintFork=true; }};
+}
+function cfgFork(){
+  var mark=!!S.flags.hintFork;
+  return {act:2,no:4,title:'เลือกทางที่หนองน้ำ',
+    lead:'สามทางตรงหน้า — เสียงน้ำกระซิบเบาลงเหมือนกำลังฟังว่าเจ้าจะเลือกอะไร',
+    opts:[
+      {k:'dirt',t:'ทางดิน — รอยเท้าเก่าเต็มไปหมด'},
+      {k:'water',t:'ทางน้ำ — ไหลเอื่อย'},
+      {k:'grass',t:'ทางหญ้า — ไม่มีรอยเท้าแม้แต่รอยเดียว',mark:mark,sub:mark?'✨ เงื่อนไขนำทางจากจุดที่ 3':''}
+    ],
+    correct:'grass',next:'a2b',
+    ok:['เจ้าพาทุกคนเลียบแนวหญ้าไปเงียบ ๆ ไม่นานก็พ้นหนองน้ำ — ไม่มีใครถูกแตะ'],
+    badBy:{
+      dirt:['รอยเท้าเดินวนกลับมาที่เดิมสองรอบ … หมอกลงเร็วขึ้น และป่าได้กลืนความจำไปอีกหนึ่งอย่าง'],
+      water:['ต้องลุยน้ำข้าม เสียเวลาไปครึ่งวัน — และป่าก็ได้กลืนความจำไปอีกหนึ่งอย่าง']
+    }};
+}
+function cfgContra(){
+  return {act:2,no:5,title:'คำพูดขัดกัน',
+    q:'ตอนอยู่ที่เสาหิน จันทราเคยพูดว่าอะไรเรื่องโคมแดง?',
+    opts:[
+      {k:'still',t:'“โคมแดงเมื่อไหร่ — ยืนนิ่ง อย่าขยับ”'},
+      {k:'run',t:'“โคมแดงเมื่อไหร่ — รีบหนีให้เร็วที่สุด”'},
+      {k:'blow',t:'“โคมแดงเมื่อไหร่ — เป่าโคมให้ดับ”'}
+    ],
+    correct:'still',next:'a2c',
+    ok:['หมอกแดงกวาดผ่านช้า ๆ จากปลายเท้าถึงศีรษะ — ไม่มีใครขยับ … แล้วมันก็ไหลผ่านไป'],
+    bad:['คีรีลุกขึ้นวิ่งออกไป — หมอกไล่ตาม … กว่าจะดึงเขากลับมาได้ก็มีรอยข่วนเต็มไหล่'],
+    onBad:function(){ S.flags.kiriHurt=true; }};
+}
+function cfgRiddle(){
+  return {act:3,no:7,title:'ปริศนาจารึก',
+    q:'“ข้าคือใคร?” — มหาราชาองค์นี้มีพระนามว่าอะไร?',
+    opts:[{k:'suthat',t:'ท้าวสุทัศน์'},{k:'phiriya',t:'ท้าวพิริยะ'},{k:'welu',t:'ท้าวเวฬุราช'}],
+    correct:'phiriya',next:'a3b',
+    ok:['เจ้าอ่านจารึกซ้ำช้า ๆ — <b>ท้าวพิริยะ</b> … เจ้าจะจำชื่อนี้ไว้'],
+    bad:['เจ้าอ่านจารึกผิดไปหนึ่งคำ … หมอกก็กลืนความจำเพิ่มอีกหนึ่งอย่าง'],
+    onOk:function(){ S.flags.knowName=true; }};
+}
+function cfgQuizHold(){
+  var id=S.tmp.holdCard||CARD_IDS[0];
+  var op=[['hand','ยังอยู่ในมือเจ้า'],['kiri','คีรี'],['net','เนตร'],['chan','จันทรา'],['gone','ป่ากินไปแล้ว']];
+  return {act:3,no:9,title:'ป่าถาม (ข้อสอง)',
+    q:'“'+CARDS[id].ic+' '+CARDS[id].nm+' — อยู่ที่ใคร?”',
+    opts:op.map(function(o){return {k:o[0],t:o[1]};}), correct:locKey(id), next:'a4',
+    ok:['เสียงในหมอกเงียบไป — มันไม่ได้บอกว่าเจ้าตอบถูกหรือผิด'],
+    bad:['หมอกหัวเราะเบา ๆ … ป่าได้กลืนความจำไปอีกหนึ่งอย่าง']};
+}
+
+function doAnswer(cfg,k){
+  var ok=(k===cfg.correct), paras=[];
+  if(ok){ paras=(cfg.ok||[]).slice(); if(cfg.onOk) cfg.onOk(); }
+  else{
+    paras=((cfg.badBy&&cfg.badBy[k])||cfg.bad||[]).slice();
+    if(cfg.onBad) cfg.onBad();
+    if(cfg.penalty!==false){ var lost=penalty(); if(lost) paras.push('<span class="lost">ป่าเอาเพิ่มหนึ่งอย่าง: '+CARDS[lost].ic+' '+CARDS[lost].nm+'</span>'); }
+  }
+  setRes(paras,cfg.next,ok,cfg.act);
+  return ok;
+}
+
+function doDecide(k){
+  var R={
+    lamp:{f:'grabbedLamp',p:'เจ้ายื่นมือไปคว้าโคม จันทราไม่ขัดขืน — แต่ดวงตาของเธอว่างเปล่าลงเหมือนไฟที่ถูกปิด'},
+    net:{f:'trustNet',p:'เจ้าก้าวไปขวางหน้าคีรี “ไว้ใจข้า” — เนตรถอนหายใจ แล้วพยักหน้า'},
+    ask:{f:'askedWitch',p:'“เจ้าบอกข้ามาเถอะ ว่าที่นี่คืออะไร” — จันทรามองเจ้านิ่ง แล้วค่อยพยักหน้า'}
+  }[k];
+  if(!R) return false;
+  S.flags[R.f]=true;
+  setRes([R.p],'a4b',true,4);
+  return true;
+}
+
+function norm(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,' '); }
+function doDoor1(v){
+  if(norm(v)===norm(S.name) && norm(v)!==''){
+    setRes(['ประตูยอมให้ผ่านร่องแรก — เสียงหินถอยไปหนึ่งร่อง'],'door2',true,5); return true;
+  }
+  S.tries.q1++;
+  if(S.tries.q1>=2){ S.flags.doorFail=true; setRes(['ประตูไม่ขยับอีกเลย … หมอกค่อย ๆ มืดลง'],'endingA',false,5); return false; }
+  setRes(['ประตูเงียบ — ไม่มีเสียง ไม่มีลม … แล้วเสียงเดิมก็ถามซ้ำ: “เจ้าชื่ออะไร”'],'door1',false,5); return false;
+}
+function doDoor2(k){
+  if(k==='reason'){ setRes(['ร่องที่สองสว่างวาบขึ้นมาทีหนึ่ง จนเห็นลายนิ้วมือของเจ้าเอง'],'door3',true,5); return true; }
+  S.tries.q2++;
+  if(S.tries.q2>=2){ S.flags.doorFail=true; setRes(['ประตูไม่ขยับ … หมอกในวิหารข้นขึ้น'],'endingA',false,5); return false; }
+  setRes(['“เจ้ามาที่นี่เพื่อสิ่งใด” — เสียงเดิมถามซ้ำ ช้าลง'],'door2',false,5); return false;
+}
+function doDoor2NoAnswer(){ S.flags.doorFail=true; setRes(['“เจ้ามาที่นี่เพื่อสิ่งใด” — แต่เจ้านึกไม่ออก … และไม่มีใครจำแทนได้'],'endingA',false,5); }
+function doDoor3(k){
+  if(k==='phiriya'){ S.flags.doorOK=true; setRes(['ประตูทั้งบานถอยออกช้า ๆ … ข้างในมีทองคำกองท่วมหัว และบัลลังก์หินตัวหนึ่ง'],'endPick',true,5); return true; }
+  S.tries.q3++;
+  if(S.tries.q3>=2){ S.flags.doorFail=true; setRes(['ประตูไม่ขยับ … แล้วทุกอย่างก็เงียบไป'],'endingA',false,5); return false; }
+  setRes(['“ข้าคือใคร” — ประตูถามซ้ำ'],'door3',false,5); return false;
+}
+function doEnding(k){ S.step='ending'+k; save(); }
+
+/* ================= views ================= */
+function renderHud(){
+  var h=$('#hud'); if(!h) return;
+  if(S.step==='title'){ h.innerHTML=''; return; }
+  var chips=CARD_IDS.map(function(id){
+    var inHand=S.cards[id]==='hand';
+    return '<span class="chip '+(inHand?'c-hand':'c-out')+'">'+CARDS[id].ic+' '+CARDS[id].nm+(inHand?' · ในมือ':'')+'</span>';
+  }).join('');
+  h.innerHTML='<div class="hd"><span class="brand">ป่าลืม</span><span class="who">'+(S.name?('★ '+esc(S.name)):'')+'</span></div><div class="chips">'+chips+'</div>';
+}
+
+function viewTitle(sc){
+  var sv=hasSave();
+  sc.innerHTML='<div class="title"><h1>ป่าลืม</h1><div class="sub">ขุมทรัพย์ของมหาราชาพิริยะ</div>'+
+    '<div class="tag">เกมเลเวล 4 · Adventure · 5 บท · 12 จุดเล่นเกม</div>'+
+    '<p class="hint" style="max-width:540px;margin:18px auto 0">คณะ 4 คนเดินเข้าป่าเพื่อขุมทรัพย์ที่ไม่มีใครเคยพบ — ป่าลืมจะทวงความจำหนึ่งอย่างทุกครั้งที่ก้าวข้ามขอบหมอก เจ้าเลือกเองว่าจะสละอะไร … และจะฝากไว้กับใคร</p>'+
+    '<div class="big"><button class="btn primary" id="bNew">เริ่มการเดินทาง</button>'+(sv?'<button class="btn" id="bCont">เล่นต่อ</button>':'')+'</div></div>';
+  $('#bNew').onclick=function(){ if(sv && !confirm('เริ่มใหม่จะทับเซฟเดิม — แน่ใจไหม')) return; startNew(); };
+  if(sv) $('#bCont').onclick=function(){ render(); };
+}
+
+function viewText(sc,t){
+  var paras=(typeof t.p==='function')?t.p():t.p;
+  sc.innerHTML='<div class="act">'+ACT[t.act]+'</div>'+paras.map(function(p){return '<p>'+fmt(p)+'</p>';}).join('')+
+    '<div class="row"><button class="btn primary" id="nx">ต่อไป ›</button></div>';
+  $('#nx').onclick=function(){ go(t.next); };
+}
+
+function viewRes(sc){
+  var r=S.tmp.res; if(!r) return go('title');
+  sc.innerHTML=(r.act?'<div class="act">'+ACT[r.act]+'</div>':'')+
+    r.paras.map(function(p){return '<p>'+fmt(p)+'</p>';}).join('')+
+    '<div class="row"><button class="btn primary" id="nx">ต่อไป ›</button></div>';
+  $('#nx').onclick=function(){ go(r.next); };
+}
+
+function viewName(sc){
+  sc.innerHTML='<div class="act">'+ACT[1]+'</div>'+
+    '<div class="gp"><span>จุดเล่นเกมที่ 1</span> ชื่อของเจ้า</div>'+
+    '<p>จันทราเอียงคอ: “เจ้าชื่ออะไร?”</p>'+
+    '<p class="hint">ตั้งชื่อได้เอง — ไม่ใช่ชื่อตายตัว · ชื่อจะไม่ถูกป่าทวง แต่ประตูสุดท้ายจะถาม</p>'+
+    '<div class="nf"><input id="nin" maxlength="16" placeholder="ชื่อของเจ้า…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"/><button class="btn primary" type="button" id="nok">ตอบชื่อ</button></div>'+
+    '<p class="err" id="nerr"></p>';
+  function sub(){
+    var v=$('#nin').value.trim();
+    if(!v){ $('#nerr').textContent='ต้องมีชื่อก่อนนะ'; $('#nin').focus(); return; }
+    if(doName(v)) render();
+  }
+  $('#nok').onclick=sub;
+  $('#nin').onkeydown=function(e){ if(e.key==='Enter'||e.keyCode===13){ e.preventDefault(); sub(); } };
+}
+
+function viewSac(sc,n,next){
+  var no=SAC_NO[n], last=(n===4);
+  var act=(n===1?1:n===2?2:n===3?3:4);
+  var head='<div class="act">'+ACT[act]+'</div><div class="gp"><span>จุดเล่นเกมที่ '+no+'</span> '+(last?'ป่าทวงใบสุดท้าย':'ฝากความจำ')+'</div>';
+
+  if(S.tmp.sacFor===n && S.tmp.sacPick){
+    var id=S.tmp.sacPick, c=CARDS[id];
+    var opts='<button class="opt" data-to="gone">ปล่อยให้ป่ากิน <span class="sub">'+c.ic+' '+c.nm+' จะหายถาวร — ไม่มีใครจำแทนได้</span></button>';
+    HOLDERS.forEach(function(h){
+      var cnt=heldBy(h).length;
+      var warn=(cnt>=2)?('<span class="sub" style="color:#ffb3ad">⚠ ใบที่ '+(cnt+1)+' — '+HNAME[h]+' จะลืมชื่อตัวเอง</span>')
+                       :('<span class="sub">ถืออยู่ '+cnt+'/2 ใบ</span>');
+      opts+='<button class="opt" data-to="'+h+'">ฝากไว้กับ '+HNAME[h]+' '+warn+'</button>';
+    });
+    sc.innerHTML=head+'<p>เจ้าเลือกสละ <b>'+c.ic+' '+c.nm+'</b> — '+c.ds+'</p>'+
+      '<p class="hint">จะให้ป่ากินเลย หรือฝากไว้กับคนที่ยังหายใจอยู่?</p>'+opts;
+    sc.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ doSacTo(n,b.dataset.to,next); render(); }; });
+    return;
+  }
+
+  var pool=handCards(), fromHeld=false;
+  if(last && !pool.length){ pool=CARD_IDS.filter(function(id){return HOLDERS.indexOf(S.cards[id])>=0;}); fromHeld=true; }
+  if(!pool.length){
+    sc.innerHTML=head+'<p>ป่าเงียบไป — เจ้าไม่มีอะไรเหลือให้ทวงอีกแล้ว</p>'+
+      '<div class="row"><button class="btn primary" id="nx">ต่อไป ›</button></div>';
+    $('#nx').onclick=function(){ go(next); };
+    return;
+  }
+  var intro=last?(fromHeld?'ป่าทวงความจำที่เจ้ารักที่สุด — ในมือเจ้าไม่เหลืออะไรแล้ว มันจึงเอื้อมไปยังคนที่ถืออยู่'
+                        :'ป่าทวงความจำที่เจ้ารักที่สุด — เลือกหนึ่งใบจากที่ยังเหลือในมือ')
+                :'หมอกกระซิบคำเดียว: “ฝาก” — เลือกความจำหนึ่งอย่างที่จะสละ';
+  var opts2=pool.map(function(id){
+    var c=CARDS[id];
+    var extra=fromHeld?(' · '+HNAME[S.cards[id]]+'ถืออยู่'):'';
+    return '<button class="opt" data-id="'+id+'">'+c.ic+' <b>'+c.nm+'</b>'+extra+' <span class="sub">'+c.ds+'</span></button>';
+  }).join('');
+  sc.innerHTML=head+'<p>'+intro+'</p>'+opts2;
+  sc.querySelectorAll('.opt').forEach(function(b){
+    b.onclick=function(){ S.tmp.sacFor=n; S.tmp.sacPick=b.dataset.id; save(); render(); };
+  });
+}
+
+function viewQuiz(sc,cfg){
+  sc.innerHTML='<div class="act">'+ACT[cfg.act]+'</div><div class="gp"><span>จุดเล่นเกมที่ '+cfg.no+'</span> '+cfg.title+'</div>'+
+    (cfg.lead?'<p>'+fmt(cfg.lead)+'</p>':'')+
+    (cfg.q?'<blockquote>'+fmt(cfg.q)+'</blockquote>':'')+
+    cfg.opts.map(function(o){
+      return '<button class="opt'+(o.mark?' marked':'')+'" data-k="'+o.k+'">'+o.t+(o.sub?'<span class="sub">'+o.sub+'</span>':'')+'</button>';
+    }).join('');
+  sc.querySelectorAll('.opt').forEach(function(b){
+    b.onclick=function(){ doAnswer(cfg,b.dataset.k); render(); };
+  });
+}
+
+function viewDecide(sc){
+  sc.innerHTML='<div class="act">'+ACT[4]+'</div><div class="gp"><span>จุดเล่นเกมที่ 10</span> ตัดสินใจเรื่องจันทรา</div>'+
+    '<p>คีรีกำด้ามดาบแน่น: “หัวหน้า… ข้าว่าแม่มดคนนี้ไม่น่าไว้ใจ” — เนตรขยับมาขวางหน้าจันทราไว้</p>'+
+    '<button class="opt" data-k="lamp">เชื่อคีรี — ยึดโคมไว้กับตัว</button>'+
+    '<button class="opt" data-k="net">เชื่อเนตร — ปกป้องจันทรา</button>'+
+    '<button class="opt" data-k="ask">ถามจันทราให้ชัด ๆ</button>';
+  sc.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ doDecide(b.dataset.k); render(); }; });
+}
+
+function viewDoor1(sc){
+  sc.innerHTML='<div class="act">'+ACT[5]+'</div><div class="gp"><span>จุดเล่นเกมที่ 12</span> ประตูถาม — ข้อ 1</div>'+
+    '<p>ประตูหินตรงหน้าไม่มีลูกบิด — มีแต่ร่องสามร่องบนหิน และเสียงหนึ่งที่ดังขึ้นจากในห้อง:</p>'+
+    '<blockquote>“เจ้าชื่ออะไร”</blockquote>'+
+    (S.tries.q1>0?'<p class="err">ประตูเงียบ … ลองอีกครั้ง</p>':'')+
+    '<div class="nf"><input id="din" maxlength="16" placeholder="พิมพ์ชื่อของเจ้า…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"/><button class="btn primary" type="button" id="dok">ตอบ</button></div>';
+  function sub2(){ doDoor1($('#din').value); render(); }
+  $('#dok').onclick=sub2;
+  $('#din').onkeydown=function(e){ if(e.key==='Enter'||e.keyCode===13){ e.preventDefault(); sub2(); } };
+}
+
+function viewDoor2(sc){
+  var st=S.cards.reason;
+  if(st==='gone'){
+    sc.innerHTML='<div class="act">'+ACT[5]+'</div><div class="gp"><span>จุดเล่นเกมที่ 12</span> ประตูถาม — ข้อ 2</div>'+
+      '<blockquote>“เจ้ามาที่นี่เพื่อสิ่งใด”</blockquote>'+
+      '<p>เจ้านึกไม่ออก … และไม่มีใครจำแทนได้ — บัตร <b>เหตุผลที่มา</b> ถูกป่ากลืนไปแล้ว</p>'+
+      '<div class="row"><button class="btn primary" id="nx">ประตูไม่ขยับ</button></div>';
+    $('#nx').onclick=function(){ doDoor2NoAnswer(); render(); };
+    return;
+  }
+  var lead=(st==='hand')?'เจ้ายกมือแตะหิน — เจ้ายังจำได้'
+    :('เจ้านึกไม่ออก … แต่'+HNAME[st]+'เอ่ยขึ้นก่อน แล้วความจำนั้นก็กลับมา');
+  sc.innerHTML='<div class="act">'+ACT[5]+'</div><div class="gp"><span>จุดเล่นเกมที่ 12</span> ประตูถาม — ข้อ 2</div>'+
+    '<blockquote>“เจ้ามาที่นี่เพื่อสิ่งใด”</blockquote><p>'+lead+'</p>'+
+    (S.tries.q2>0?'<p class="err">ประตูยังไม่ขยับ</p>':'')+
+    '<button class="opt" data-k="reason">เพื่อเอาเงินไปไถ่บ้านคืนให้คนที่รัก</button>'+
+    '<button class="opt" data-k="fame">เพื่อชื่อเสียงของเจ้า</button>'+
+    '<button class="opt" data-k="gold">เพื่อเอาไปแค่ทองคำ</button>';
+  sc.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ doDoor2(b.dataset.k); render(); }; });
+}
+
+function viewDoor3(sc){
+  sc.innerHTML='<div class="act">'+ACT[5]+'</div><div class="gp"><span>จุดเล่นเกมที่ 12</span> ประตูถาม — ข้อ 3</div>'+
+    '<blockquote>“ข้าคือใคร”</blockquote>'+
+    (S.tries.q3>0?'<p class="err">ประตูยังไม่ขยับ</p>':'')+
+    '<button class="opt" data-k="suthat">ท้าวสุทัศน์</button>'+
+    '<button class="opt" data-k="phiriya">ท้าวพิริยะ</button>'+
+    '<button class="opt" data-k="welu">ท้าวเวฬุราช</button>';
+  sc.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ doDoor3(b.dataset.k); render(); }; });
+}
+
+function viewEndPick(sc){
+  var ok=bestOK();
+  sc.innerHTML='<div class="act">'+ACT[5]+'</div>'+
+    '<p>ทองคำในห้องสว่างจนแสบตา — และตรงกลางห้องมีบัลลังก์หินตัวหนึ่งที่ไม่มีใครนั่งมาแล้วสามร้อยปี</p>'+
+    '<p class="hint">ถึงเวลาตัดสินใจว่าใครจะจำเรื่องนี้ไว้</p>'+
+    '<button class="opt" data-k="A">ควักทองแล้วรีบออกไป</button>'+
+    '<button class="opt" data-k="B">ยกขุมทรัพย์ทั้งห้องให้จันทรา</button>'+
+    '<button class="opt" data-k="C">ขอเป็นคนเฝ้าโคมแทน</button>'+
+    '<button class="opt" data-k="D"'+(ok?'':' disabled style="opacity:.45"')+'>คืนบัตรให้ทุกคน แล้วพาทุกคนเดินออกไปด้วยกัน '+
+      (ok?'<span class="sub">✨ เงื่อนไขลับครบ</span>':'<span class="sub">🔒 เงื่อนไขลับยังไม่ครบ</span>')+'</button>';
+  sc.querySelectorAll('.opt').forEach(function(b){ if(b.disabled) return; b.onclick=function(){ doEnding(b.dataset.k); render(); }; });
+}
+
+var ENDINGS={
+  A:{title:'ตอนจบ A · ลืมกันหมด', p:function(){
+    if(S.flags.doorFail) return [
+      'ประตูไม่ขยับ หมอกค่อย ๆ มืดลง',
+      'เจ้ายืนอยู่ตรงนั้นจนเสียงในป่าเงียบ … แล้วเจ้าก็ลืมว่ามาที่นี่เพื่ออะไร',
+      'ออกจากป่ามาได้ก็จริง — แต่ทั้งสี่คนยืนมองหน้ากันเหมือนคนแปลกหน้า'
+    ];
+    return [
+      'ประตูเปิดออกช้า ๆ ทองคำกองท่วมหัว ห้องทั้งห้องสว่างจนแสบตา',
+      'พวกเจ้าหอบทองคนละห่อแล้ววิ่งออกจากป่า … พ้นขอบหมอกสุดท้ายมาได้',
+      'แล้วทั้งสี่คนก็ยืนมองหน้ากันเหมือนคนแปลกหน้า เนตรถาม{name}ว่า “ท่านเป็นใคร” — เจ้าจำคำตอบไม่ได้เหมือนกัน',
+      'ทองยังอยู่ครบ แต่ไม่มีใครจำได้ว่าทองนี้ได้มาอย่างไร'
+    ];
+  }},
+  B:{title:'ตอนจบ B · แม่มดคนเดียวที่จำ', p:[
+    'เจ้ายื่นขุมทรัพย์ทั้งห้องให้จันทรา เธอมองมือเจ้านาน แล้วก็รับโคมคืนไป',
+    'จันทราเดินออกจากป่ามากับคณะ — เธอเป็นคนเดียวที่จำได้ว่าเกิดอะไรขึ้น',
+    'ทุกวันจันทราเปิดสมุดเล่มใหม่ เขียนชื่อของทุกคนลงไป ชื่อแล้วชื่อเล่า แล้วปิดฝาไว้',
+    'ส่วนเจ้ามีทองที่พอไถ่บ้านคืนได้ และมีเพื่อนที่จำไม่ได้ว่าทำไมกันมาก่อน'
+  ]},
+  C:{title:'ตอนจบ C · เจ้าคนเดียวที่จำ', p:[
+    'เจ้านั่งลงตรงหน้าประตู โคมจันทร์เบาเหมือนไม่มีอะไรอยู่ในนั้นเลย',
+    'เจ้าเห็นทั้งสามคนกับจันทราเดินออกจากป่าอย่างช้า ๆ — ไม่มีใครหันกลับมา',
+    'เจ้าจำได้ทุกอย่าง: ชื่อของทุกคน เสียงเพลงของแม่ ทางกลับบ้าน และราคาของโคม',
+    'จนวันหนึ่งจะมีคนเดินทางเข้าป่าอีกครั้ง เจ้าจะเป็นคนถามเขาว่า — “เจ้าชื่ออะไร”'
+  ]},
+  D:{title:'ตอนจบ D · ทุกคนจำได้', p:[
+    'เจ้าเรียกทุกคนกลับมา แล้วค่อย ๆ คืนบัตรความจำให้ทุกคน',
+    'ป่าเงียบไปนานมาก — แล้วหมอกก็บางลง ในหัวเจ้าก็ว่างขึ้นอย่างประหลาด',
+    'จันทรายิ้ม หัวเราะเบา ๆ ครั้งแรกในรอบสามร้อยปี เธอเดินหายเข้าไปในหมอกเอง',
+    'ทั้งสี่คนเดินออกจากป่าโดยจำได้ทุกอย่าง — และจำได้ตลอดไปว่ามีแม่มดคนหนึ่งชื่อจันทรา'
+  ]}
+};
+
+function viewEnding(sc,key){
+  var e=ENDINGS[key]||ENDINGS.A;
+  var paras=(typeof e.p==='function')?e.p():e.p;
+  sc.innerHTML='<div class="act">จบ</div><div class="end"><h2>'+e.title+'</h2>'+
+    paras.map(function(p){return '<p>'+fmt(p)+'</p>';}).join('')+'</div>'+
+    '<div class="row" style="justify-content:center;margin-top:26px"><button class="btn primary" id="bNew">เริ่มการเดินทางใหม่</button></div>';
+  $('#bNew').onclick=function(){ startNew(); };
+}
+
+function render(){
+  var sc=$('#scene');
+  renderHud();
+  var st=S.step;
+  if(st==='title') return viewTitle(sc);
+  if(st.indexOf('ending')===0) return viewEnding(sc,st.slice(6));
+  switch(st){
+    case 'name': return viewName(sc);
+    case 'res': return viewRes(sc);
+    case 'sac1': return viewSac(sc,1,'a1e');
+    case 'sac2': return viewSac(sc,2,'a3');
+    case 'sac3': return viewSac(sc,3,'a3c');
+    case 'sac4': return viewSac(sc,4,'a5');
+    case 'quiz1': return viewQuiz(sc,cfgQuiz1());
+    case 'fork': return viewQuiz(sc,cfgFork());
+    case 'contra': return viewQuiz(sc,cfgContra());
+    case 'riddle': return viewQuiz(sc,cfgRiddle());
+    case 'quizHold': return viewQuiz(sc,cfgQuizHold());
+    case 'decide': return viewDecide(sc);
+    case 'door1': return viewDoor1(sc);
+    case 'door2': return viewDoor2(sc);
+    case 'door3': return viewDoor3(sc);
+    case 'endPick': return viewEndPick(sc);
+  }
+  if(TXT[st]) return viewText(sc,TXT[st]);
+  return viewTitle(sc);
+}
+
+/* ================= autotest ================= */
+function autoRun(){
+  NO_SAVE=true;
+  var R=[]; var P=function(c,m){ R.push((c?'PASS ':'FAIL ')+m); };
+  function fresh(){ S=newState(); }
+
+  /* T1 — best path to ending D */
+  fresh(); enterStep('name');
+  P(doName('ยอด')===true && S.step==='res' && S.name==='ยอด','T1 name accepted');
+  autoAdvance(); P(S.step==='sac1' && S.name==='ยอด','T1 name → a1d → sac1 (got '+S.step+')');
+  S.tmp.sacFor=1; S.tmp.sacPick='lullaby'; doSacTo(1,'kiri','a1e'); autoAdvance();
+  P(S.step==='quiz1','T1 sac1 → quiz1 (got '+S.step+')');
+  doAnswer(cfgQuiz1(),'b'); autoAdvance(); P(S.step==='fork','T1 quiz1 → fork (got '+S.step+')');
+  doAnswer(cfgFork(),'grass'); autoAdvance(); P(S.step==='contra','T1 fork → contra (got '+S.step+')');
+  doAnswer(cfgContra(),'still'); autoAdvance(); P(S.step==='sac2','T1 contra → sac2 (got '+S.step+')');
+  S.tmp.sacFor=2; S.tmp.sacPick='wayhome'; doSacTo(2,'net','a3'); autoAdvance();
+  P(S.step==='riddle','T1 sac2 → riddle (got '+S.step+')');
+  doAnswer(cfgRiddle(),'phiriya'); autoAdvance(); P(S.step==='sac3','T1 riddle → sac3 (got '+S.step+')');
+  S.tmp.sacFor=3; S.tmp.sacPick='face'; doSacTo(3,'chan','a3c'); autoAdvance();
+  P(S.step==='quizHold','T1 sac3 → quizHold (got '+S.step+') hold='+S.tmp.holdCard);
+  var hc=cfgQuizHold(); doAnswer(hc,hc.correct); autoAdvance(); P(S.step==='decide','T1 quizHold → decide (got '+S.step+')');
+  doDecide('net'); autoAdvance(); P(S.step==='sac4','T1 decide → sac4 (got '+S.step+')');
+  S.tmp.sacFor=4; S.tmp.sacPick='reason'; doSacTo(4,'kiri','a5'); autoAdvance();
+  P(S.step==='door1','T1 sac4 → door1 (got '+S.step+')');
+  doDoor1('ยอด'); autoAdvance(); P(S.step==='door2','T1 door1 → door2 (got '+S.step+')');
+  doDoor2('reason'); autoAdvance(); P(S.step==='door3','T1 door2 → door3 (got '+S.step+')');
+  doDoor3('phiriya'); autoAdvance(); P(S.step==='endPick','T1 door3 → endPick (got '+S.step+')');
+  P(bestOK()===true,'T1 bestOK true · kiri='+heldBy('kiri').length+' net='+heldBy('net').length+' chan='+heldBy('chan').length);
+  doEnding('D'); P(S.step==='endingD','T1 → endingD (got '+S.step+')');
+
+  /* T2 — forgot lock (3 cards to kiri) */
+  fresh(); enterStep('name'); doName('มีน'); autoAdvance(); autoAdvance();
+  S.tmp.sacFor=1; S.tmp.sacPick='lullaby'; doSacTo(1,'kiri','a1e'); autoAdvance();
+  doAnswer(cfgQuiz1(),'b'); autoAdvance();
+  doAnswer(cfgFork(),'grass'); autoAdvance();
+  doAnswer(cfgContra(),'still'); autoAdvance();
+  S.tmp.sacFor=2; S.tmp.sacPick='wayhome'; doSacTo(2,'kiri','a3'); autoAdvance();
+  doAnswer(cfgRiddle(),'phiriya'); autoAdvance();
+  S.tmp.sacFor=3; S.tmp.sacPick='face'; doSacTo(3,'kiri','a3c'); autoAdvance();
+  P(S.forgot.kiri===true,'T2 kiri forgot name (held '+heldBy('kiri').length+')');
+  var hc2=cfgQuizHold(); doAnswer(hc2,hc2.correct); autoAdvance();
+  doDecide('ask'); autoAdvance();
+  S.tmp.sacFor=4; S.tmp.sacPick='reason'; doSacTo(4,'kiri','a5'); autoAdvance();
+  doDoor1('มีน'); autoAdvance(); doDoor2('reason'); autoAdvance(); doDoor3('phiriya'); autoAdvance();
+  P(S.step==='endPick','T2 reached endPick (got '+S.step+')');
+  P(bestOK()===false,'T2 bestOK false');
+
+  /* T3 — wrong answer → penalty eats a card */
+  fresh(); enterStep('name'); doName('fern'); autoAdvance(); autoAdvance();
+  S.tmp.sacFor=1; S.tmp.sacPick='lullaby'; doSacTo(1,'gone','a1e'); autoAdvance();
+  doAnswer(cfgQuiz1(),'a'); autoAdvance();
+  var gone=CARD_IDS.filter(function(id){return S.cards[id]==='gone';}).length;
+  P(gone===2,'T3 penalty: gone cards='+gone+' (expect 2)');
+  P(S.step==='fork','T3 → fork after wrong (got '+S.step+')');
+
+  /* T4 — wrong name twice → endingA + doorFail */
+  fresh(); S.name='ลม'; enterStep('door1');
+  doDoor1('ผิด'); autoAdvance(); P(S.step==='door1','T4 retry door1 (got '+S.step+')');
+  doDoor1('ผิดอีก'); autoAdvance(); P(S.step==='endingA' && S.flags.doorFail===true,'T4 fail→endingA (got '+S.step+')');
+
+  /* T5 — reason gone at door2 */
+  fresh(); S.name='ลม'; enterStep('door2'); S.cards.reason='gone';
+  doDoor2NoAnswer(); autoAdvance(); P(S.step==='endingA','T5 no-reason → endingA (got '+S.step+')');
+
+  var fails=R.filter(function(x){return x.indexOf('FAIL')===0;}).length;
+  R.unshift('AUTOTEST — '+(R.length-1-fails)+' pass / '+fails+' fail');
+  document.body.innerHTML='<pre id="rep">'+R.join('\n')+'</pre>';
+  document.title='AUTOTEST '+(fails?'FAIL':'OK');
+  window.__autotest=R;
+}
+
+/* ================= boot ================= */
+function boot(){
+  if(location.search.indexOf('autotest')>=0){ autoRun(); return; }
+  if(location.search.indexOf('reset')>=0){ try{ localStorage.removeItem(KEY); }catch(e){} S=newState(); render(); return; }
+  var sv=load();
+  if(sv && sv.step && sv.step!=='title'){ S=sv; }
+  render();
+}
+
+try{ window.addEventListener('keydown',function(e){ if(e.key==='Escape'){} }); }catch(e){}
+boot();
+
+})();
+</script>
+</body>
+</html>
